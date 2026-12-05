@@ -1,0 +1,7 @@
+token.txt
+tmp/
+__pycache__/
+.pytest_cache/
+docs/_build/
+.venv/
+venv/
