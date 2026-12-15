@@ -97,7 +97,7 @@ class TryOnClient:
             # Импорт внутри метода: библиотека тяжёлая и нужна только здесь.
             from gradio_client import Client
             try:
-                self._client = Client(SPACE_NAME, hf_token=self.hf_token)
+                self._client = Client(SPACE_NAME, token=self.hf_token)
             except Exception as error:
                 raise TryOnError("Сервер нейросети недоступен.") from error
         return self._client
