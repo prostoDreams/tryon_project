@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tryon_bot.avatars &#8212; документация Бот виртуальной примерки </title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=27fed22d" />
+    <script src="../../_static/documentation_options.js?v=372fde1a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <h1>Исходный код tryon_bot.avatars</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Подбор шаблона манекена по параметрам фигуры.</span>
+
+<span class="sd">Автор: Асадбек.</span>
+
+<span class="sd">Для каждого пола есть 12 шаблонов: рост 160, 170, 180 см и вес</span>
+<span class="sd">55, 65, 75, 85 кг. Введённые рост и вес округляются до ближайшего</span>
+<span class="sd">шаблона, поэтому погрешность не превышает 5 см и 5 кг.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">tryon_bot.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TryOnBotError</span>
+
+<span class="n">GENDERS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"male"</span><span class="p">:</span> <span class="s2">"мужской"</span><span class="p">,</span> <span class="s2">"female"</span><span class="p">:</span> <span class="s2">"женский"</span><span class="p">}</span>
+<span class="n">HEIGHTS</span> <span class="o">=</span> <span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span>
+<span class="n">WEIGHTS</span> <span class="o">=</span> <span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">85</span><span class="p">)</span>
+<span class="n">HEIGHT_RANGE</span> <span class="o">=</span> <span class="p">(</span><span class="mi">155</span><span class="p">,</span> <span class="mi">185</span><span class="p">)</span>
+<span class="n">WEIGHT_RANGE</span> <span class="o">=</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="BodyParamsError">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.avatars.BodyParamsError">[документация]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BodyParamsError</span><span class="p">(</span><span class="n">TryOnBotError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Пользователь ввёл неправильные пол, рост или вес."""</span></div>
+
+
+
+<div class="viewcode-block" id="AvatarError">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.avatars.AvatarError">[документация]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AvatarError</span><span class="p">(</span><span class="n">TryOnBotError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Не удалось найти картинку манекена."""</span></div>
+
+
+
+<div class="viewcode-block" id="parse_body_value">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.avatars.parse_body_value">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_body_value</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">value_range</span><span class="p">,</span> <span class="n">unit</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Превращает сообщение пользователя в число и проверяет диапазон.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        text (str): Сообщение пользователя, например ``"175"``.</span>
+<span class="sd">        value_range (tuple[int, int]): Допустимые границы включительно.</span>
+<span class="sd">        unit (str): Единица измерения для текста ошибки, например ``"см"``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        int: Введённое число.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        BodyParamsError: Если текст не целое число или число вне диапазона.</span>
+<span class="sd">    """</span>
+    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">value_range</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">BodyParamsError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Введи целое число от </span><span class="si">{</span><span class="n">low</span><span class="si">}</span><span class="s2"> до </span><span class="si">{</span><span class="n">high</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">low</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="n">high</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">BodyParamsError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Поддерживаются значения от </span><span class="si">{</span><span class="n">low</span><span class="si">}</span><span class="s2"> до </span><span class="si">{</span><span class="n">high</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+<div class="viewcode-block" id="round_to_nearest">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.avatars.round_to_nearest">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">round_to_nearest</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">options</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Находит в списке значение, ближайшее к заданному.</span>
+
+<span class="sd">    Если два значения одинаково близки, выбирается большее.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        value (int): Число, которое нужно округлить.</span>
+<span class="sd">        options (tuple[int, ...]): Допустимые значения шаблонов.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        int: Ближайшее значение из ``options``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        AvatarError: Если список значений пуст.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">options</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">AvatarError</span><span class="p">(</span><span class="s2">"Список шаблонов пуст."</span><span class="p">)</span>
+    <span class="c1"># Ключ (расстояние, -значение): при равном расстоянии min выберет</span>
+    <span class="c1"># большее значение, потому что у него меньше -значение.</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">option</span><span class="p">:</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">option</span> <span class="o">-</span> <span class="n">value</span><span class="p">),</span> <span class="o">-</span><span class="n">option</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="pick_template">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.avatars.pick_template">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pick_template</span><span class="p">(</span><span class="n">gender</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">weight</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Подбирает рост и вес шаблона манекена.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        gender (str): Ключ пола из ``GENDERS``.</span>
+<span class="sd">        height (int): Рост пользователя в сантиметрах.</span>
+<span class="sd">        weight (int): Вес пользователя в килограммах.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        tuple[int, int]: Рост и вес выбранного шаблона.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        BodyParamsError: Если пол неизвестен.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">gender</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">GENDERS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">BodyParamsError</span><span class="p">(</span><span class="s2">"Выбери пол кнопкой."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">round_to_nearest</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">HEIGHTS</span><span class="p">),</span> <span class="n">round_to_nearest</span><span class="p">(</span><span class="n">weight</span><span class="p">,</span> <span class="n">WEIGHTS</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="avatar_file_name">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.avatars.avatar_file_name">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">avatar_file_name</span><span class="p">(</span><span class="n">gender</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">weight</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Составляет имя файла манекена.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        gender (str): Ключ пола, например ``"male"``.</span>
+<span class="sd">        height (int): Рост шаблона.</span>
+<span class="sd">        weight (int): Вес шаблона.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        str: Имя файла, например ``"male_h180_w75.png"``.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">gender</span><span class="si">}</span><span class="s2">_h</span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2">_w</span><span class="si">{</span><span class="n">weight</span><span class="si">}</span><span class="s2">.png"</span></div>
+
+
+
+<div class="viewcode-block" id="get_avatar_path">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.avatars.get_avatar_path">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_avatar_path</span><span class="p">(</span><span class="n">avatars_dir</span><span class="p">,</span> <span class="n">gender</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">weight</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Возвращает путь к картинке манекена и проверяет, что она есть.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        avatars_dir (str | Path): Папка с картинками манекенов.</span>
+<span class="sd">        gender (str): Ключ пола.</span>
+<span class="sd">        height (int): Рост шаблона.</span>
+<span class="sd">        weight (int): Вес шаблона.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Path: Путь к существующему файлу манекена.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        AvatarError: Если файла нет.</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">avatars_dir</span><span class="p">)</span> <span class="o">/</span> <span class="n">avatar_file_name</span><span class="p">(</span><span class="n">gender</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">weight</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">AvatarError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Нет картинки манекена </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span></div>
+
+
+
+<div class="viewcode-block" id="find_missing_avatars">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.avatars.find_missing_avatars">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">find_missing_avatars</span><span class="p">(</span><span class="n">avatars_dir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Ищет шаблоны, для которых нет картинки в папке.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        avatars_dir (str | Path): Папка с картинками манекенов.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        list[str]: Имена отсутствующих файлов. Пустой список, если все на</span>
+<span class="sd">        месте.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        AvatarError: Если самой папки нет.</span>
+<span class="sd">    """</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">avatars_dir</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">folder</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">AvatarError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Папка с манекенами не найдена: </span><span class="si">{</span><span class="n">folder</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span><span class="si">}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">avatar_file_name</span><span class="p">(</span><span class="n">gender</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">weight</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">gender</span> <span class="ow">in</span> <span class="n">GENDERS</span>
+        <span class="k">for</span> <span class="n">height</span> <span class="ow">in</span> <span class="n">HEIGHTS</span>
+        <span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="n">WEIGHTS</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="n">avatar_file_name</span><span class="p">(</span><span class="n">gender</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">weight</span><span class="p">))</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+    <span class="p">]</span></div>
+
+</pre></div>
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Бот виртуальной примерки</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Модули</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">Модули проекта</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Код модуля</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>
