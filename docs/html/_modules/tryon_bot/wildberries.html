@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tryon_bot.wildberries &#8212; документация Бот виртуальной примерки </title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=27fed22d" />
+    <script src="../../_static/documentation_options.js?v=372fde1a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <h1>Исходный код tryon_bot.wildberries</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""скачиваем картинку товара с вайлдберриз по ссылке.</span>
+
+<span class="sd">автор: Николай.</span>
+
+<span class="sd">сам сайт вайлдберриз не пускает ботов, поэтому страницу товара открыть</span>
+<span class="sd">нельзя. зато картинки лежат на серверах basket-NN.wbbasket.ru, и их адрес</span>
+<span class="sd">можно собрать по артикулу из ссылки.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">tryon_bot.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TryOnBotError</span>
+
+<span class="n">MAX_BASKET</span> <span class="o">=</span> <span class="mi">99</span>
+<span class="n">TIMEOUT_SECONDS</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">LINK_PATTERN</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"https?://(www\.)?wildberries\.ru/"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="WildberriesError">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.wildberries.WildberriesError">[документация]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WildberriesError</span><span class="p">(</span><span class="n">TryOnBotError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""ошибка, когда не получилось достать картинку с вайлдберриз."""</span></div>
+
+
+
+<div class="viewcode-block" id="is_wb_link">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.wildberries.is_wb_link">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_wb_link</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""проверяет, что текст - это ссылка на вайлдберриз.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        text(строка или ничего): сообщение пользователя.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        да или нет: True, если это ссылка на wildberries.ru.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">LINK_PATTERN</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()))</span></div>
+
+
+
+<div class="viewcode-block" id="extract_article">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.wildberries.extract_article">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_article</span><span class="p">(</span><span class="n">link</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""достаёт из ссылки артикул товара.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        link(строка): ссылка, например</span>
+<span class="sd">            https://www.wildberries.ru/catalog/12345678/detail.aspx.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        число: артикул товара.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        WildberriesError: если это не ссылка на товар с вайлдберриз.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_wb_link</span><span class="p">(</span><span class="n">link</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">WildberriesError</span><span class="p">(</span><span class="s2">"Это не ссылка на Wildberries."</span><span class="p">)</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"/catalog/(\d+)"</span><span class="p">,</span> <span class="n">link</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">WildberriesError</span><span class="p">(</span>
+            <span class="s2">"В ссылке нет артикула. Нужна ссылка вида "</span>
+            <span class="s2">"wildberries.ru/catalog/12345678/detail.aspx."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">found</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span></div>
+
+
+
+<span class="c1"># заимствование (начало): схема адресов картинок вайлдберриз взята из</span>
+<span class="c1"># открытых обсуждений устройства их cdn. это не официальное api.</span>
+<div class="viewcode-block" id="build_image_url">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.wildberries.build_image_url">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_image_url</span><span class="p">(</span><span class="n">article</span><span class="p">,</span> <span class="n">basket</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""собирает адрес главной картинки товара на сервере basket.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        article(число): артикул товара.</span>
+<span class="sd">        basket(число): номер сервера от 1 до MAX_BASKET.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        строка: адрес картинки.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        WildberriesError: если артикул или номер сервера неправильные.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">article</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">basket</span> <span class="o">&lt;=</span> <span class="n">MAX_BASKET</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">WildberriesError</span><span class="p">(</span><span class="s2">"Неправильный артикул или номер сервера."</span><span class="p">)</span>
+    <span class="n">vol</span> <span class="o">=</span> <span class="n">article</span> <span class="o">//</span> <span class="mi">100000</span>
+    <span class="n">part</span> <span class="o">=</span> <span class="n">article</span> <span class="o">//</span> <span class="mi">1000</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"https://basket-</span><span class="si">{</span><span class="n">basket</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">.wbbasket.ru/"</span>
+        <span class="sa">f</span><span class="s2">"vol</span><span class="si">{</span><span class="n">vol</span><span class="si">}</span><span class="s2">/part</span><span class="si">{</span><span class="n">part</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">article</span><span class="si">}</span><span class="s2">/images/big/1.webp"</span>
+    <span class="p">)</span></div>
+
+<span class="c1"># заимствование (конец).</span>
+
+
+<div class="viewcode-block" id="download_image">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.wildberries.download_image">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">download_image</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="n">session</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""скачивает главную картинку товара.</span>
+
+<span class="sd">    заранее не знаем, на каком сервере лежит картинка, поэтому пробуем</span>
+<span class="sd">    все серверы по очереди.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        link(строка): ссылка на товар.</span>
+<span class="sd">        session(сессия requests или ничего): через что делать запросы.</span>
+<span class="sd">            если не передали, создаём новую.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        байты: картинка.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        WildberriesError: если ссылка неправильная, сайт не отвечает или</span>
+<span class="sd">            картинку не нашли.</span>
+<span class="sd">    """</span>
+    <span class="n">article</span> <span class="o">=</span> <span class="n">extract_article</span><span class="p">(</span><span class="n">link</span><span class="p">)</span>
+    <span class="n">http</span> <span class="o">=</span> <span class="n">session</span> <span class="ow">or</span> <span class="n">requests</span><span class="o">.</span><span class="n">Session</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">basket</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">MAX_BASKET</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">response</span> <span class="o">=</span> <span class="n">http</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+                <span class="n">build_image_url</span><span class="p">(</span><span class="n">article</span><span class="p">,</span> <span class="n">basket</span><span class="p">),</span> <span class="n">timeout</span><span class="o">=</span><span class="n">TIMEOUT_SECONDS</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">RequestException</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">WildberriesError</span><span class="p">(</span>
+                <span class="s2">"Wildberries не отвечает, попробуй позже."</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">content</span>
+    <span class="k">raise</span> <span class="n">WildberriesError</span><span class="p">(</span><span class="s2">"Не нашёл картинку товара. Пришли фото вещи."</span><span class="p">)</span></div>
+
+</pre></div>
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Бот виртуальной примерки</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Модули</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">Модули проекта</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Код модуля</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

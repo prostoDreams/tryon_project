@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tryon_bot.session &#8212; документация Бот виртуальной примерки </title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=27fed22d" />
+    <script src="../../_static/documentation_options.js?v=372fde1a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <h1>Исходный код tryon_bot.session</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""храним данные пользователя, пока идёт диалог с ботом.</span>
+
+<span class="sd">автор: Николай.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">fields</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">tryon_bot.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TryOnBotError</span>
+
+<span class="n">LOST_TEXT</span> <span class="o">=</span> <span class="s2">"Данные потерялись, начни заново: /start"</span>
+<span class="n">BODY_FIELDS</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"gender"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">,</span> <span class="s2">"weight"</span><span class="p">,</span> <span class="s2">"template_height"</span><span class="p">,</span> <span class="s2">"template_weight"</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="SessionError">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.session.SessionError">[документация]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SessionError</span><span class="p">(</span><span class="n">TryOnBotError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""ошибка, когда нужных данных пользователя нет."""</span></div>
+
+
+
+<div class="viewcode-block" id="Session">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.session.Session">[документация]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Session</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""всё, что пользователь успел прислать за диалог.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        item(байты или ничего): картинка вещи.</span>
+<span class="sd">        category(строка или ничего): какая это верхняя одежда.</span>
+<span class="sd">        size(строка или ничего): размер вещи.</span>
+<span class="sd">        gender(строка или ничего): пол манекена.</span>
+<span class="sd">        height(число или ничего): рост, который ввёл пользователь.</span>
+<span class="sd">        weight(число или ничего): вес, который ввёл пользователь.</span>
+<span class="sd">        template_height(число или ничего): рост выбранного манекена.</span>
+<span class="sd">        template_weight(число или ничего): вес выбранного манекена.</span>
+<span class="sd">    """</span>
+
+    <span class="n">item</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">category</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">size</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">gender</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">height</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">weight</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">template_height</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">template_weight</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="Session.missing_fields">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.session.Session.missing_fields">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">missing_fields</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">names</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""находит поля, которые ещё не заполнены.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            *names(строки): какие поля проверить.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            список строк: незаполненные поля в том же порядке.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            SessionError: если такого поля вообще нет.</span>
+<span class="sd">        """</span>
+        <span class="n">known</span> <span class="o">=</span> <span class="p">{</span><span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)}</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">SessionError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Неизвестные поля: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="Session.is_ready">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.session.Session.is_ready">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""проверяет, что всё заполнено и можно делать примерку.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            да или нет: True, если можно запускать примерку.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">missing_fields</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="bp">self</span><span class="p">)))</span></div>
+
+
+<div class="viewcode-block" id="Session.reset_body">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.session.Session.reset_body">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_body</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""стирает пол, рост и вес, чтобы ввести их заново."""</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">BODY_FIELDS</span><span class="p">:</span>
+            <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Sessions">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.session.Sessions">[документация]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Sessions</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""хранит данные всех пользователей по номеру чата.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        _sessions(словарь): номер чата и данные этого пользователя.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""создаёт пустое хранилище."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sessions</span> <span class="o">=</span> <span class="p">{}</span>
+
+<div class="viewcode-block" id="Sessions.start">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.session.Sessions.start">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chat_id</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""начинает диалог с чистого листа.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            chat_id(число): номер чата в телеграме.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Session: новые пустые данные пользователя.</span>
+<span class="sd">        """</span>
+        <span class="n">session</span> <span class="o">=</span> <span class="n">Session</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_sessions</span><span class="p">[</span><span class="n">chat_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">session</span>
+        <span class="k">return</span> <span class="n">session</span></div>
+
+
+<div class="viewcode-block" id="Sessions.get">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.session.Sessions.get">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chat_id</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""возвращает данные пользователя.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            chat_id(число): номер чата в телеграме.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Session: данные пользователя.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            SessionError: если с этим чатом диалог ещё не начинали.</span>
+<span class="sd">        """</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sessions</span><span class="p">[</span><span class="n">chat_id</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">SessionError</span><span class="p">(</span><span class="n">LOST_TEXT</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span></div>
+
+
+<div class="viewcode-block" id="Sessions.require">
+<a class="viewcode-back" href="../../modules.html#tryon_bot.session.Sessions.require">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">chat_id</span><span class="p">,</span> <span class="o">*</span><span class="n">names</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""возвращает данные пользователя, если нужные поля заполнены.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            chat_id(число): номер чата в телеграме.</span>
+<span class="sd">            *names(строки): какие поля должны быть заполнены.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Session: данные пользователя.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            SessionError: если диалога нет или поля не заполнены.</span>
+<span class="sd">        """</span>
+        <span class="n">session</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">chat_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">session</span><span class="o">.</span><span class="n">missing_fields</span><span class="p">(</span><span class="o">*</span><span class="n">names</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">SessionError</span><span class="p">(</span><span class="n">LOST_TEXT</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">session</span></div>
+</div>
+
+</pre></div>
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Бот виртуальной примерки</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Модули</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../modules.html">Модули проекта</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Код модуля</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

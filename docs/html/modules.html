@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Модули проекта &#8212; документация Бот виртуальной примерки </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=372fde1a"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="prev" title="Бот виртуальной примерки одежды" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Модули проекта<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="module-main">
+<span id="id2"></span><h2>Запуск (Асадбек)<a class="headerlink" href="#module-main" title="Ссылка на этот заголовок">¶</a></h2>
+<p>точка входа: парсим аргументы командной строки и запускаем бота</p>
+<p>Автор: Асадбек</p>
+<p>пример запуска:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">main</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">token</span><span class="o">-</span><span class="n">file</span> <span class="n">token</span><span class="o">.</span><span class="n">txt</span> <span class="o">--</span><span class="n">avatars</span><span class="o">-</span><span class="nb">dir</span> <span class="n">avatars</span>
+</pre></div>
+</div>
+<dl class="py exception">
+<dt class="sig sig-object py" id="main.ConfigError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">ConfigError</span></span><a class="reference internal" href="_modules/main.html#ConfigError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#main.ConfigError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>ошибка при неверных настройках запуска</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.parse_args">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">parse_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/main.html#parse_args"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#main.parse_args" title="Ссылка на это определение">¶</a></dt>
+<dd><p>разбирает аргументы командной строки</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>argv</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – переданные аргументы, если None то берем
+из sys.argv</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>настройки запуска</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>argparse.Namespace</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.read_token">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">read_token</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cli_token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">environ</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/main.html#read_token"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#main.read_token" title="Ссылка на это определение">¶</a></dt>
+<dd><p>достает токен бота</p>
+<p>ищем по очереди: в аргументе –token, в переменной окружения
+TRYON_BOT_TOKEN или в самом файле с токеном</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cli_token</strong> (<em>str</em><em> | </em><em>None</em>) – токен из командной строки</p></li>
+<li><p><strong>token_file</strong> (<em>str</em><em> | </em><em>Path</em>) – путь до файла с токеном</p></li>
+<li><p><strong>environ</strong> (<em>dict</em><em> | </em><em>None</em>) – переменные окружения, если None то берем
+os.environ</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>готовый токен бота</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#main.ConfigError" title="main.ConfigError"><strong>ConfigError</strong></a> – если токен не нашелся или кривой по формату</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.check_avatars">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">check_avatars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">avatars_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/main.html#check_avatars"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#main.check_avatars" title="Ссылка на это определение">¶</a></dt>
+<dd><p>проверяет что в папке лежат все нужные манекены</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>avatars_dir</strong> (<em>str</em><em> | </em><em>Path</em>) – путь до папки с манекенами</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#main.ConfigError" title="main.ConfigError"><strong>ConfigError</strong></a> – если каких-то картинок не хватает</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.build_bot">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">build_bot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/main.html#build_bot"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#main.build_bot" title="Ссылка на это определение">¶</a></dt>
+<dd><p>собирает объект бота по настройкам</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> (<em>argparse.Namespace</em>) – результат работы parse_args</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>собранный и готовый к работе бот</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tryon_bot.bot.TryOnBot" title="tryon_bot.bot.TryOnBot">TryOnBot</a></p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.errors.TryOnBotError" title="tryon_bot.errors.TryOnBotError"><strong>TryOnBotError</strong></a> – если нет токена, манекенов или словаря плохих слов</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.main">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/main.html#main"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#main.main" title="Ссылка на это определение">¶</a></dt>
+<dd><p>запускает бота и ловит ошибки при старте</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>argv</strong> (<em>list</em><em>[</em><em>str</em><em>] </em><em>| </em><em>None</em>) – аргументы командной строки</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>код выхода, 0 если всё ок и 1 при ошибке</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-tryon_bot.errors">
+<span id="id3"></span><h2>Общие исключения (Асадбек)<a class="headerlink" href="#module-tryon_bot.errors" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Общие исключения проекта.</p>
+<p>Автор: Асадбек.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tryon_bot.errors.TryOnBotError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.errors.</span></span><span class="sig-name descname"><span class="pre">TryOnBotError</span></span><a class="reference internal" href="_modules/tryon_bot/errors.html#TryOnBotError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.errors.TryOnBotError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Базовая ошибка проекта.</p>
+<p>Текст такой ошибки можно показать пользователю. Все модули наследуют
+свои исключения от этого класса, поэтому бот перехватывает их одним
+<code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">TryOnBotError</span></code>.</p>
+</dd></dl>
+
+</section>
+<section id="module-tryon_bot.avatars">
+<span id="id4"></span><h2>Манекены (Асадбек)<a class="headerlink" href="#module-tryon_bot.avatars" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Подбор шаблона манекена по параметрам фигуры.</p>
+<p>Автор: Асадбек.</p>
+<p>Для каждого пола есть 12 шаблонов: рост 160, 170, 180 см и вес
+55, 65, 75, 85 кг. Введённые рост и вес округляются до ближайшего
+шаблона, поэтому погрешность не превышает 5 см и 5 кг.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tryon_bot.avatars.BodyParamsError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.avatars.</span></span><span class="sig-name descname"><span class="pre">BodyParamsError</span></span><a class="reference internal" href="_modules/tryon_bot/avatars.html#BodyParamsError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.avatars.BodyParamsError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Пользователь ввёл неправильные пол, рост или вес.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="tryon_bot.avatars.AvatarError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.avatars.</span></span><span class="sig-name descname"><span class="pre">AvatarError</span></span><a class="reference internal" href="_modules/tryon_bot/avatars.html#AvatarError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.avatars.AvatarError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Не удалось найти картинку манекена.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.avatars.parse_body_value">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.avatars.</span></span><span class="sig-name descname"><span class="pre">parse_body_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_range</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/avatars.html#parse_body_value"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.avatars.parse_body_value" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Превращает сообщение пользователя в число и проверяет диапазон.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<em>str</em>) – Сообщение пользователя, например <code class="docutils literal notranslate"><span class="pre">&quot;175&quot;</span></code>.</p></li>
+<li><p><strong>value_range</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>int</em><em>]</em>) – Допустимые границы включительно.</p></li>
+<li><p><strong>unit</strong> (<em>str</em>) – Единица измерения для текста ошибки, например <code class="docutils literal notranslate"><span class="pre">&quot;см&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Введённое число.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.avatars.BodyParamsError" title="tryon_bot.avatars.BodyParamsError"><strong>BodyParamsError</strong></a> – Если текст не целое число или число вне диапазона.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.avatars.round_to_nearest">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.avatars.</span></span><span class="sig-name descname"><span class="pre">round_to_nearest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/avatars.html#round_to_nearest"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.avatars.round_to_nearest" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Находит в списке значение, ближайшее к заданному.</p>
+<p>Если два значения одинаково близки, выбирается большее.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<em>int</em>) – Число, которое нужно округлить.</p></li>
+<li><p><strong>options</strong> (<em>tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>) – Допустимые значения шаблонов.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Ближайшее значение из <code class="docutils literal notranslate"><span class="pre">options</span></code>.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.avatars.AvatarError" title="tryon_bot.avatars.AvatarError"><strong>AvatarError</strong></a> – Если список значений пуст.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.avatars.pick_template">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.avatars.</span></span><span class="sig-name descname"><span class="pre">pick_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/avatars.html#pick_template"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.avatars.pick_template" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Подбирает рост и вес шаблона манекена.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gender</strong> (<em>str</em>) – Ключ пола из <code class="docutils literal notranslate"><span class="pre">GENDERS</span></code>.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Рост пользователя в сантиметрах.</p></li>
+<li><p><strong>weight</strong> (<em>int</em>) – Вес пользователя в килограммах.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Рост и вес выбранного шаблона.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[int, int]</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.avatars.BodyParamsError" title="tryon_bot.avatars.BodyParamsError"><strong>BodyParamsError</strong></a> – Если пол неизвестен.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.avatars.avatar_file_name">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.avatars.</span></span><span class="sig-name descname"><span class="pre">avatar_file_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/avatars.html#avatar_file_name"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.avatars.avatar_file_name" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Составляет имя файла манекена.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>gender</strong> (<em>str</em>) – Ключ пола, например <code class="docutils literal notranslate"><span class="pre">&quot;male&quot;</span></code>.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Рост шаблона.</p></li>
+<li><p><strong>weight</strong> (<em>int</em>) – Вес шаблона.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Имя файла, например <code class="docutils literal notranslate"><span class="pre">&quot;male_h180_w75.png&quot;</span></code>.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.avatars.get_avatar_path">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.avatars.</span></span><span class="sig-name descname"><span class="pre">get_avatar_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">avatars_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/avatars.html#get_avatar_path"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.avatars.get_avatar_path" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Возвращает путь к картинке манекена и проверяет, что она есть.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>avatars_dir</strong> (<em>str</em><em> | </em><em>Path</em>) – Папка с картинками манекенов.</p></li>
+<li><p><strong>gender</strong> (<em>str</em>) – Ключ пола.</p></li>
+<li><p><strong>height</strong> (<em>int</em>) – Рост шаблона.</p></li>
+<li><p><strong>weight</strong> (<em>int</em>) – Вес шаблона.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Путь к существующему файлу манекена.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.avatars.AvatarError" title="tryon_bot.avatars.AvatarError"><strong>AvatarError</strong></a> – Если файла нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.avatars.find_missing_avatars">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.avatars.</span></span><span class="sig-name descname"><span class="pre">find_missing_avatars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">avatars_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/avatars.html#find_missing_avatars"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.avatars.find_missing_avatars" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Ищет шаблоны, для которых нет картинки в папке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>avatars_dir</strong> (<em>str</em><em> | </em><em>Path</em>) – Папка с картинками манекенов.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Имена отсутствующих файлов. Пустой список, если все на
+месте.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[str]</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.avatars.AvatarError" title="tryon_bot.avatars.AvatarError"><strong>AvatarError</strong></a> – Если самой папки нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-tryon_bot.tryon">
+<span id="id5"></span><h2>Нейросеть (Асадбек)<a class="headerlink" href="#module-tryon_bot.tryon" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Примерка вещи на манекен через нейросеть IDM-VTON.</p>
+<p>Автор: Асадбек.</p>
+<p>Нейросеть не разворачивается локально: она работает на сервере
+Hugging Face, а программа отправляет ей картинки через <code class="docutils literal notranslate"><span class="pre">gradio_client</span></code>.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tryon_bot.tryon.TryOnError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.tryon.</span></span><span class="sig-name descname"><span class="pre">TryOnError</span></span><a class="reference internal" href="_modules/tryon_bot/tryon.html#TryOnError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.tryon.TryOnError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Нейросеть не смогла выполнить примерку.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.tryon.save_temp_image">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.tryon.</span></span><span class="sig-name descname"><span class="pre">save_temp_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temp_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/tryon.html#save_temp_image"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.tryon.save_temp_image" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет картинку вещи во временный файл.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>bytes</em>) – Содержимое картинки.</p></li>
+<li><p><strong>temp_dir</strong> (<em>str</em><em> | </em><em>Path</em>) – Папка для временных файлов.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Путь к сохранённому файлу.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.tryon.TryOnError" title="tryon_bot.tryon.TryOnError"><strong>TryOnError</strong></a> – Если картинка пустая или файл не удалось записать.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.tryon.read_result_image">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.tryon.</span></span><span class="sig-name descname"><span class="pre">read_result_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/tryon.html#read_result_image"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.tryon.read_result_image" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Достаёт готовую картинку из ответа нейросети.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>result</strong> (<em>tuple</em>) – Ответ нейросети. Первый элемент — путь к картинке.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Содержимое готовой картинки.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.tryon.TryOnError" title="tryon_bot.tryon.TryOnError"><strong>TryOnError</strong></a> – Если ответ пустой или файла нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tryon_bot.tryon.TryOnClient">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.tryon.</span></span><span class="sig-name descname"><span class="pre">TryOnClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">temp_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hf_token</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/tryon.html#TryOnClient"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.tryon.TryOnClient" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Клиент нейросети примерки.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.tryon.TryOnClient.temp_dir">
+<span class="sig-name descname"><span class="pre">temp_dir</span></span><a class="headerlink" href="#tryon_bot.tryon.TryOnClient.temp_dir" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Папка для временных файлов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.tryon.TryOnClient.hf_token">
+<span class="sig-name descname"><span class="pre">hf_token</span></span><a class="headerlink" href="#tryon_bot.tryon.TryOnClient.hf_token" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Токен Hugging Face, увеличивает лимит
+бесплатных запросов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.tryon.TryOnClient._get_client">
+<span class="sig-name descname"><span class="pre">_get_client</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/tryon.html#TryOnClient._get_client"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.tryon.TryOnClient._get_client" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Подключается к нейросети при первом запросе.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Клиент <code class="docutils literal notranslate"><span class="pre">gradio_client.Client</span></code>.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>object</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tryon_bot.tryon.TryOnError" title="tryon_bot.tryon.TryOnError"><strong>TryOnError</strong></a> – Если сервер недоступен.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.tryon.TryOnClient.try_on">
+<span class="sig-name descname"><span class="pre">try_on</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">avatar_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/tryon.html#TryOnClient.try_on"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.tryon.TryOnClient.try_on" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Надевает вещь на манекен.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>avatar_path</strong> (<em>str</em><em> | </em><em>Path</em>) – Картинка манекена.</p></li>
+<li><p><strong>item_image</strong> (<em>bytes</em>) – Картинка вещи.</p></li>
+<li><p><strong>description</strong> (<em>str</em>) – Описание вещи для нейросети.</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em> | </em><em>None</em>) – Число для генератора случайности. Если
+<code class="docutils literal notranslate"><span class="pre">None</span></code>, выбирается случайно.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Картинка манекена в этой вещи.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.tryon.TryOnError" title="tryon_bot.tryon.TryOnError"><strong>TryOnError</strong></a> – Если нет манекена или нейросеть не ответила.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-tryon_bot.censorship">
+<span id="id6"></span><h2>Цензура (Николай)<a class="headerlink" href="#module-tryon_bot.censorship" title="Ссылка на этот заголовок">¶</a></h2>
+<p>цензура: проверяем, что прислал пользователь.</p>
+<p>автор: Николай.</p>
+<p>пропускаем только нормальные картинки не больше 10 мб, не пускаем
+сообщения с плохими словами и не даём одному человеку слать запросы
+слишком часто.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tryon_bot.censorship.CensorshipError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.censorship.</span></span><span class="sig-name descname"><span class="pre">CensorshipError</span></span><a class="reference internal" href="_modules/tryon_bot/censorship.html#CensorshipError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.censorship.CensorshipError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>ошибка, когда запрос не прошёл проверку.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.censorship.get_image_type">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.censorship.</span></span><span class="sig-name descname"><span class="pre">get_image_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">img</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/censorship.html#get_image_type"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.censorship.get_image_type" title="Ссылка на это определение">¶</a></dt>
+<dd><p>узнаёт, какого формата картинка: jpeg, png или webp.</p>
+<p>формат видно по первым байтам файла, у каждого он свой.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>img</strong> (<em>байты</em>) – файл картинки.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>«jpeg», «png» или «webp».</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>строка</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.censorship.CensorshipError" title="tryon_bot.censorship.CensorshipError"><strong>CensorshipError</strong></a> – если это вообще не картинка.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.censorship.check_size">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.censorship.</span></span><span class="sig-name descname"><span class="pre">check_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">img</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10485760</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/censorship.html#check_size"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.censorship.check_size" title="Ссылка на это определение">¶</a></dt>
+<dd><p>проверяет, что файл не пустой и не слишком большой.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>img</strong> (<em>байты</em>) – файл.</p></li>
+<li><p><strong>max_size</strong> (<em>число</em>) – сколько байт можно максимум.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.censorship.CensorshipError" title="tryon_bot.censorship.CensorshipError"><strong>CensorshipError</strong></a> – если файл пустой или больше max_size.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.censorship.load_bad_words">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.censorship.</span></span><span class="sig-name descname"><span class="pre">load_bad_words</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/censorship.html#load_bad_words"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.censorship.load_bad_words" title="Ссылка на это определение">¶</a></dt>
+<dd><p>читает плохие слова из файла.</p>
+<p>в файле по одному слову на строку. пустые строки и строки с «#»
+в начале не считаются.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<em>строка или путь</em>) – где лежит файл.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>слова маленькими буквами.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>набор строк</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.censorship.CensorshipError" title="tryon_bot.censorship.CensorshipError"><strong>CensorshipError</strong></a> – если файл не получилось открыть.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.censorship.find_bad_words">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.censorship.</span></span><span class="sig-name descname"><span class="pre">find_bad_words</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bad_words</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/censorship.html#find_bad_words"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.censorship.find_bad_words" title="Ссылка на это определение">¶</a></dt>
+<dd><p>ищет в тексте плохие слова.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> (<em>строка</em>) – текст сообщения.</p></li>
+<li><p><strong>bad_words</strong> (<em>набор строк</em>) – плохие слова маленькими буквами.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>какие плохие слова нашлись, по алфавиту. если ни
+одного, то пустой список.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>список строк</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tryon_bot.censorship.Censor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.censorship.</span></span><span class="sig-name descname"><span class="pre">Censor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bad_words</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10485760</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/censorship.html#Censor"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.censorship.Censor" title="Ссылка на это определение">¶</a></dt>
+<dd><p>проверяет всё, что присылают пользователи.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.censorship.Censor.bad_words">
+<span class="sig-name descname"><span class="pre">bad_words</span></span><a class="headerlink" href="#tryon_bot.censorship.Censor.bad_words" title="Ссылка на это определение">¶</a></dt>
+<dd><p>плохие слова.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>набор строк</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.censorship.Censor.max_size">
+<span class="sig-name descname"><span class="pre">max_size</span></span><a class="headerlink" href="#tryon_bot.censorship.Censor.max_size" title="Ссылка на это определение">¶</a></dt>
+<dd><p>сколько байт может весить картинка.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>число</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.censorship.Censor.limit">
+<span class="sig-name descname"><span class="pre">limit</span></span><a class="headerlink" href="#tryon_bot.censorship.Censor.limit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>сколько примерок можно сделать за period секунд.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>число</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.censorship.Censor.period">
+<span class="sig-name descname"><span class="pre">period</span></span><a class="headerlink" href="#tryon_bot.censorship.Censor.period" title="Ссылка на это определение">¶</a></dt>
+<dd><p>за сколько секунд считаем запросы.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>дробное число</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.censorship.Censor.history">
+<span class="sig-name descname"><span class="pre">history</span></span><a class="headerlink" href="#tryon_bot.censorship.Censor.history" title="Ссылка на это определение">¶</a></dt>
+<dd><p>для каждого пользователя время его последних
+запросов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>словарь</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.censorship.Censor.check_image">
+<span class="sig-name descname"><span class="pre">check_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">img</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/censorship.html#Censor.check_image"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.censorship.Censor.check_image" title="Ссылка на это определение">¶</a></dt>
+<dd><p>проверяет картинку с вещью.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>img</strong> (<em>байты</em>) – файл картинки.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>формат картинки.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>строка</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.censorship.CensorshipError" title="tryon_bot.censorship.CensorshipError"><strong>CensorshipError</strong></a> – если файл пустой, слишком большой или это
+    не картинка.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.censorship.Censor.check_text">
+<span class="sig-name descname"><span class="pre">check_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/censorship.html#Censor.check_text"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.censorship.Censor.check_text" title="Ссылка на это определение">¶</a></dt>
+<dd><p>проверяет, нет ли в тексте плохих слов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>строка или ничего</em>) – текст сообщения или подпись к фото.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.censorship.CensorshipError" title="tryon_bot.censorship.CensorshipError"><strong>CensorshipError</strong></a> – если нашлось плохое слово.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.censorship.Censor.check_limit">
+<span class="sig-name descname"><span class="pre">check_limit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">now</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/censorship.html#Censor.check_limit"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.censorship.Censor.check_limit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>проверяет, что человек не шлёт запросы слишком часто.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user_id</strong> (<em>число</em>) – номер пользователя в телеграме.</p></li>
+<li><p><strong>now</strong> (<em>дробное число или ничего</em>) – текущее время в секундах.
+если не передали, берём настоящее время.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.censorship.CensorshipError" title="tryon_bot.censorship.CensorshipError"><strong>CensorshipError</strong></a> – если за period секунд уже было limit
+    запросов.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-tryon_bot.clothes">
+<span id="id7"></span><h2>Одежда (Николай)<a class="headerlink" href="#module-tryon_bot.clothes" title="Ссылка на этот заголовок">¶</a></h2>
+<p>проверка вещи: только верхняя одежда и нормальный размер.</p>
+<p>автор: Николай.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tryon_bot.clothes.ClothesError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.clothes.</span></span><span class="sig-name descname"><span class="pre">ClothesError</span></span><a class="reference internal" href="_modules/tryon_bot/clothes.html#ClothesError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.clothes.ClothesError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>ошибка, когда вещь не подходит или размер неправильный.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.clothes.clean_size">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.clothes.</span></span><span class="sig-name descname"><span class="pre">clean_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/clothes.html#clean_size"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.clothes.clean_size" title="Ссылка на это определение">¶</a></dt>
+<dd><p>приводит размер к нормальному виду, например « m « в «M».</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>строка</em>) – размер, который прислали.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>размер из SIZES.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>строка</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.clothes.ClothesError" title="tryon_bot.clothes.ClothesError"><strong>ClothesError</strong></a> – если такого размера нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.clothes.get_category_name">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.clothes.</span></span><span class="sig-name descname"><span class="pre">get_category_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">category</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/clothes.html#get_category_name"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.clothes.get_category_name" title="Ссылка на это определение">¶</a></dt>
+<dd><p>возвращает название вещи по-русски, например «худи».</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>category</strong> (<em>строка</em>) – ключ из CATEGORIES, например «hoodie».</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>название вещи.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>строка</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.clothes.ClothesError" title="tryon_bot.clothes.ClothesError"><strong>ClothesError</strong></a> – если это не верхняя одежда.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.clothes.check_top_only">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.clothes.</span></span><span class="sig-name descname"><span class="pre">check_top_only</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/clothes.html#check_top_only"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.clothes.check_top_only" title="Ссылка на это определение">¶</a></dt>
+<dd><p>проверяет, что в подписи нет штанов, юбок и другой нижней одежды.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>строка или ничего</em>) – подпись к фото или текст сообщения.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.clothes.ClothesError" title="tryon_bot.clothes.ClothesError"><strong>ClothesError</strong></a> – если в тексте есть нижняя одежда.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.clothes.make_description">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.clothes.</span></span><span class="sig-name descname"><span class="pre">make_description</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">category</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/clothes.html#make_description"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.clothes.make_description" title="Ссылка на это определение">¶</a></dt>
+<dd><p>делает описание вещи для нейросети, например «hoodie, size M».</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>category</strong> (<em>строка</em>) – ключ из CATEGORIES.</p></li>
+<li><p><strong>size</strong> (<em>строка</em>) – размер вещи.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>описание на английском.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>строка</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.clothes.ClothesError" title="tryon_bot.clothes.ClothesError"><strong>ClothesError</strong></a> – если вещь или размер неправильные.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-tryon_bot.wildberries">
+<span id="wildberries"></span><h2>Wildberries (Николай)<a class="headerlink" href="#module-tryon_bot.wildberries" title="Ссылка на этот заголовок">¶</a></h2>
+<p>скачиваем картинку товара с вайлдберриз по ссылке.</p>
+<p>автор: Николай.</p>
+<p>сам сайт вайлдберриз не пускает ботов, поэтому страницу товара открыть
+нельзя. зато картинки лежат на серверах basket-NN.wbbasket.ru, и их адрес
+можно собрать по артикулу из ссылки.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tryon_bot.wildberries.WildberriesError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.wildberries.</span></span><span class="sig-name descname"><span class="pre">WildberriesError</span></span><a class="reference internal" href="_modules/tryon_bot/wildberries.html#WildberriesError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.wildberries.WildberriesError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>ошибка, когда не получилось достать картинку с вайлдберриз.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.wildberries.is_wb_link">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.wildberries.</span></span><span class="sig-name descname"><span class="pre">is_wb_link</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/wildberries.html#is_wb_link"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.wildberries.is_wb_link" title="Ссылка на это определение">¶</a></dt>
+<dd><p>проверяет, что текст - это ссылка на вайлдберриз.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<em>строка или ничего</em>) – сообщение пользователя.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>True, если это ссылка на wildberries.ru.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>да или нет</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.wildberries.extract_article">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.wildberries.</span></span><span class="sig-name descname"><span class="pre">extract_article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">link</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/wildberries.html#extract_article"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.wildberries.extract_article" title="Ссылка на это определение">¶</a></dt>
+<dd><p>достаёт из ссылки артикул товара.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>link</strong> (<em>строка</em>) – ссылка, например
+<a class="reference external" href="https://www.wildberries.ru/catalog/12345678/detail.aspx">https://www.wildberries.ru/catalog/12345678/detail.aspx</a>.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>артикул товара.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>число</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.wildberries.WildberriesError" title="tryon_bot.wildberries.WildberriesError"><strong>WildberriesError</strong></a> – если это не ссылка на товар с вайлдберриз.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.wildberries.build_image_url">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.wildberries.</span></span><span class="sig-name descname"><span class="pre">build_image_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">article</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basket</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/wildberries.html#build_image_url"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.wildberries.build_image_url" title="Ссылка на это определение">¶</a></dt>
+<dd><p>собирает адрес главной картинки товара на сервере basket.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>article</strong> (<em>число</em>) – артикул товара.</p></li>
+<li><p><strong>basket</strong> (<em>число</em>) – номер сервера от 1 до MAX_BASKET.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>адрес картинки.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>строка</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.wildberries.WildberriesError" title="tryon_bot.wildberries.WildberriesError"><strong>WildberriesError</strong></a> – если артикул или номер сервера неправильные.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.wildberries.download_image">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.wildberries.</span></span><span class="sig-name descname"><span class="pre">download_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">link</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/wildberries.html#download_image"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.wildberries.download_image" title="Ссылка на это определение">¶</a></dt>
+<dd><p>скачивает главную картинку товара.</p>
+<p>заранее не знаем, на каком сервере лежит картинка, поэтому пробуем
+все серверы по очереди.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>link</strong> (<em>строка</em>) – ссылка на товар.</p></li>
+<li><p><strong>session</strong> (<em>сессия requests или ничего</em>) – через что делать запросы.
+если не передали, создаём новую.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>картинка.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>байты</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.wildberries.WildberriesError" title="tryon_bot.wildberries.WildberriesError"><strong>WildberriesError</strong></a> – если ссылка неправильная, сайт не отвечает или
+    картинку не нашли.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-tryon_bot.session">
+<span id="id8"></span><h2>Данные пользователей (Николай)<a class="headerlink" href="#module-tryon_bot.session" title="Ссылка на этот заголовок">¶</a></h2>
+<p>храним данные пользователя, пока идёт диалог с ботом.</p>
+<p>автор: Николай.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tryon_bot.session.SessionError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.session.</span></span><span class="sig-name descname"><span class="pre">SessionError</span></span><a class="reference internal" href="_modules/tryon_bot/session.html#SessionError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.session.SessionError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>ошибка, когда нужных данных пользователя нет.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tryon_bot.session.Session">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.session.</span></span><span class="sig-name descname"><span class="pre">Session</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">category</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gender</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">template_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">template_weight</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/session.html#Session"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.session.Session" title="Ссылка на это определение">¶</a></dt>
+<dd><p>всё, что пользователь успел прислать за диалог.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.item">
+<span class="sig-name descname"><span class="pre">item</span></span><a class="headerlink" href="#tryon_bot.session.Session.item" title="Ссылка на это определение">¶</a></dt>
+<dd><p>картинка вещи.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>байты или ничего</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.category">
+<span class="sig-name descname"><span class="pre">category</span></span><a class="headerlink" href="#tryon_bot.session.Session.category" title="Ссылка на это определение">¶</a></dt>
+<dd><p>какая это верхняя одежда.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>строка или ничего</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.size">
+<span class="sig-name descname"><span class="pre">size</span></span><a class="headerlink" href="#tryon_bot.session.Session.size" title="Ссылка на это определение">¶</a></dt>
+<dd><p>размер вещи.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>строка или ничего</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.gender">
+<span class="sig-name descname"><span class="pre">gender</span></span><a class="headerlink" href="#tryon_bot.session.Session.gender" title="Ссылка на это определение">¶</a></dt>
+<dd><p>пол манекена.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>строка или ничего</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.height">
+<span class="sig-name descname"><span class="pre">height</span></span><a class="headerlink" href="#tryon_bot.session.Session.height" title="Ссылка на это определение">¶</a></dt>
+<dd><p>рост, который ввёл пользователь.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>число или ничего</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.weight">
+<span class="sig-name descname"><span class="pre">weight</span></span><a class="headerlink" href="#tryon_bot.session.Session.weight" title="Ссылка на это определение">¶</a></dt>
+<dd><p>вес, который ввёл пользователь.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>число или ничего</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.template_height">
+<span class="sig-name descname"><span class="pre">template_height</span></span><a class="headerlink" href="#tryon_bot.session.Session.template_height" title="Ссылка на это определение">¶</a></dt>
+<dd><p>рост выбранного манекена.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>число или ничего</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.template_weight">
+<span class="sig-name descname"><span class="pre">template_weight</span></span><a class="headerlink" href="#tryon_bot.session.Session.template_weight" title="Ссылка на это определение">¶</a></dt>
+<dd><p>вес выбранного манекена.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>число или ничего</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.missing_fields">
+<span class="sig-name descname"><span class="pre">missing_fields</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">names</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/session.html#Session.missing_fields"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.session.Session.missing_fields" title="Ссылка на это определение">¶</a></dt>
+<dd><p>находит поля, которые ещё не заполнены.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>*names</strong> (<em>строки</em>) – какие поля проверить.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>незаполненные поля в том же порядке.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>список строк</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.session.SessionError" title="tryon_bot.session.SessionError"><strong>SessionError</strong></a> – если такого поля вообще нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.is_ready">
+<span class="sig-name descname"><span class="pre">is_ready</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/session.html#Session.is_ready"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.session.Session.is_ready" title="Ссылка на это определение">¶</a></dt>
+<dd><p>проверяет, что всё заполнено и можно делать примерку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True, если можно запускать примерку.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>да или нет</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.session.Session.reset_body">
+<span class="sig-name descname"><span class="pre">reset_body</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/session.html#Session.reset_body"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.session.Session.reset_body" title="Ссылка на это определение">¶</a></dt>
+<dd><p>стирает пол, рост и вес, чтобы ввести их заново.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tryon_bot.session.Sessions">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.session.</span></span><span class="sig-name descname"><span class="pre">Sessions</span></span><a class="reference internal" href="_modules/tryon_bot/session.html#Sessions"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.session.Sessions" title="Ссылка на это определение">¶</a></dt>
+<dd><p>хранит данные всех пользователей по номеру чата.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.session.Sessions._sessions">
+<span class="sig-name descname"><span class="pre">_sessions</span></span><a class="headerlink" href="#tryon_bot.session.Sessions._sessions" title="Ссылка на это определение">¶</a></dt>
+<dd><p>номер чата и данные этого пользователя.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>словарь</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.session.Sessions.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/session.html#Sessions.start"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.session.Sessions.start" title="Ссылка на это определение">¶</a></dt>
+<dd><p>начинает диалог с чистого листа.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>chat_id</strong> (<em>число</em>) – номер чата в телеграме.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>новые пустые данные пользователя.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tryon_bot.session.Session" title="tryon_bot.session.Session">Session</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.session.Sessions.get">
+<span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/session.html#Sessions.get"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.session.Sessions.get" title="Ссылка на это определение">¶</a></dt>
+<dd><p>возвращает данные пользователя.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>chat_id</strong> (<em>число</em>) – номер чата в телеграме.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>данные пользователя.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tryon_bot.session.Session" title="tryon_bot.session.Session">Session</a></p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.session.SessionError" title="tryon_bot.session.SessionError"><strong>SessionError</strong></a> – если с этим чатом диалог ещё не начинали.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.session.Sessions.require">
+<span class="sig-name descname"><span class="pre">require</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">names</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/session.html#Sessions.require"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.session.Sessions.require" title="Ссылка на это определение">¶</a></dt>
+<dd><p>возвращает данные пользователя, если нужные поля заполнены.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chat_id</strong> (<em>число</em>) – номер чата в телеграме.</p></li>
+<li><p><strong>*names</strong> (<em>строки</em>) – какие поля должны быть заполнены.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>данные пользователя.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tryon_bot.session.Session" title="tryon_bot.session.Session">Session</a></p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.session.SessionError" title="tryon_bot.session.SessionError"><strong>SessionError</strong></a> – если диалога нет или поля не заполнены.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-tryon_bot.keyboards">
+<span id="id9"></span><h2>Кнопки (Влад)<a class="headerlink" href="#module-tryon_bot.keyboards" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Кнопки бота и разбор нажатий на них.
+Автор: Цветков Влад.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tryon_bot.keyboards.KeyboardError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.keyboards.</span></span><span class="sig-name descname"><span class="pre">KeyboardError</span></span><a class="reference internal" href="_modules/tryon_bot/keyboards.html#KeyboardError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.keyboards.KeyboardError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Ошибка при создании кнопок или разборе нажатия.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.keyboards.make_callback">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.keyboards.</span></span><span class="sig-name descname"><span class="pre">make_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/keyboards.html#make_callback"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.keyboards.make_callback" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Составляет <code class="docutils literal notranslate"><span class="pre">callback_data</span></code> кнопки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>prefix</strong> (<em>str</em>) – Шаг диалога, например «gender».</p></li>
+<li><p><strong>value</strong> (<em>str</em>) – Выбранное значение, например «male».</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строка вида «gender:male».</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.keyboards.KeyboardError" title="tryon_bot.keyboards.KeyboardError"><strong>KeyboardError</strong></a> – Если строка длиннее, чем разрешает Telegram.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.keyboards.make_choice_keyboard">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.keyboards.</span></span><span class="sig-name descname"><span class="pre">make_choice_keyboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">options</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">row_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/keyboards.html#make_choice_keyboard"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.keyboards.make_choice_keyboard" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт кнопки выбора одного варианта.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>options</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em>) – Значение кнопки -&gt; текст на кнопке.</p></li>
+<li><p><strong>prefix</strong> (<em>str</em>) – Шаг диалога для «callback_data».</p></li>
+<li><p><strong>row_width</strong> (<em>int</em>) – Сколько кнопок в одном ряду.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Клавиатура с кнопками.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>types.InlineKeyboardMarkup</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.keyboards.KeyboardError" title="tryon_bot.keyboards.KeyboardError"><strong>KeyboardError</strong></a> – Если вариантов нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.keyboards.make_action_keyboard">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.keyboards.</span></span><span class="sig-name descname"><span class="pre">make_action_keyboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">actions</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/keyboards.html#make_action_keyboard"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.keyboards.make_action_keyboard" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт кнопки действий, по одной в ряду.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>actions</strong> (<em>list</em><em>[</em><em>tuple</em><em>[</em><em>str</em><em>, </em><em>str</em><em>]</em><em>]</em>) – Пары (текст, callback_data).</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Клавиатура с кнопками.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>types.InlineKeyboardMarkup</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.keyboards.KeyboardError" title="tryon_bot.keyboards.KeyboardError"><strong>KeyboardError</strong></a> – Если действий нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.keyboards.parse_callback">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.keyboards.</span></span><span class="sig-name descname"><span class="pre">parse_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/keyboards.html#parse_callback"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.keyboards.parse_callback" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Достаёт значение из «callback_data» нажатой кнопки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>str</em><em> | </em><em>None</em>) – Данные кнопки, например «gender:male».</p></li>
+<li><p><strong>prefix</strong> (<em>str</em>) – Ожидаемый шаг диалога, например «gender».</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Значение, например «male».</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.keyboards.KeyboardError" title="tryon_bot.keyboards.KeyboardError"><strong>KeyboardError</strong></a> – Если префикс не совпадает или значения нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-tryon_bot.bot">
+<span id="id10"></span><h2>Бот (Влад)<a class="headerlink" href="#module-tryon_bot.bot" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Telegram-бот виртуальной примерки: диалог с пользователем.
+Автор: Цвеков Влад.</p>
+<p>Шаги диалога: вещь (фото или ссылка) -&gt; тип одежды -&gt; размер -&gt;
+пол -&gt; рост -&gt; вес -&gt; карточка с манекеном -&gt; примерка.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="tryon_bot.bot.DialogError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.bot.</span></span><span class="sig-name descname"><span class="pre">DialogError</span></span><a class="reference internal" href="_modules/tryon_bot/bot.html#DialogError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.DialogError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Пользователь прислал не то, что ожидалось на этом шаге.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.bot.get_chat_id">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.bot.</span></span><span class="sig-name descname"><span class="pre">get_chat_id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">update</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#get_chat_id"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.get_chat_id" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Находит номер чата в сообщении или нажатии на кнопку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>update</strong> (<em>object</em>) – Сообщение или нажатие на кнопку.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Номер чата.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.bot.DialogError" title="tryon_bot.bot.DialogError"><strong>DialogError</strong></a> – Если номер чата найти не удалось.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="tryon_bot.bot.format_summary">
+<span class="sig-prename descclassname"><span class="pre">tryon_bot.bot.</span></span><span class="sig-name descname"><span class="pre">format_summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#format_summary"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.format_summary" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Составляет текст карточки с параметрами перед примеркой.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>session</strong> (<a class="reference internal" href="#tryon_bot.session.Session" title="tryon_bot.session.Session"><em>Session</em></a>) – Данные пользователя.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Текст карточки.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.session.SessionError" title="tryon_bot.session.SessionError"><strong>SessionError</strong></a> – Если заполнены не все данные.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">tryon_bot.bot.</span></span><span class="sig-name descname"><span class="pre">TryOnBot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">token</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">avatars_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tryon_client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">censor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Telegram-бот, который ведёт диалог и запускает примерку.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.bot">
+<span class="sig-name descname"><span class="pre">bot</span></span><a class="headerlink" href="#tryon_bot.bot.TryOnBot.bot" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Объект бота из библиотеки telebot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>telebot.TeleBot</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.avatars_dir">
+<span class="sig-name descname"><span class="pre">avatars_dir</span></span><a class="headerlink" href="#tryon_bot.bot.TryOnBot.avatars_dir" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Папка с манекенами.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.tryon_client">
+<span class="sig-name descname"><span class="pre">tryon_client</span></span><a class="headerlink" href="#tryon_bot.bot.TryOnBot.tryon_client" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Клиент нейросети.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tryon_bot.tryon.TryOnClient" title="tryon_bot.tryon.TryOnClient">TryOnClient</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.censor">
+<span class="sig-name descname"><span class="pre">censor</span></span><a class="headerlink" href="#tryon_bot.bot.TryOnBot.censor" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Фильтр цензуры.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tryon_bot.bot.TryOnBot.censor" title="tryon_bot.bot.TryOnBot.censor">censor</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.sessions">
+<span class="sig-name descname"><span class="pre">sessions</span></span><a class="headerlink" href="#tryon_bot.bot.TryOnBot.sessions" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Данные пользователей.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#tryon_bot.session.Sessions" title="tryon_bot.session.Sessions">Sessions</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.run"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.run" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает получение сообщений от Telegram.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot._register_handlers">
+<span class="sig-name descname"><span class="pre">_register_handlers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot._register_handlers"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot._register_handlers" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Подключает обработчики команд, кнопок и прочих сообщений.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot._safe">
+<span class="sig-name descname"><span class="pre">_safe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handler</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">repeat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot._safe"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot._safe" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Оборачивает обработчик, чтобы ошибки показывались пользователю.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>handler</strong> (<em>callable</em>) – Обработчик сообщения или кнопки.</p></li>
+<li><p><strong>repeat</strong> (<em>bool</em>) – Повторять ли шаг диалога после ошибки.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Обработчик, который сам перехватывает ошибки.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>callable</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot._handle_command">
+<span class="sig-name descname"><span class="pre">_handle_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot._handle_command"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot._handle_command" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполняет команду, если её написали посреди диалога.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>telebot.types.Message</em>) – Сообщение пользователя.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>True, если это была команда.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot._ask">
+<span class="sig-name descname"><span class="pre">_ask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keyboard</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot._ask"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot._ask" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Задаёт вопрос и при необходимости ждёт ответ текстом.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chat_id</strong> (<em>int</em>) – Номер чата.</p></li>
+<li><p><strong>text</strong> (<em>str</em>) – Текст вопроса.</p></li>
+<li><p><strong>next_step</strong> (<em>callable</em><em> | </em><em>None</em>) – Обработчик ответа.</p></li>
+<li><p><strong>keyboard</strong> (<em>types.InlineKeyboardMarkup</em><em> | </em><em>None</em>) – Кнопки.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot._start_dialog">
+<span class="sig-name descname"><span class="pre">_start_dialog</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot._start_dialog"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot._start_dialog" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Начинает диалог заново и просит прислать вещь.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>chat_id</strong> (<em>int</em>) – Номер чата.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot._ask_gender">
+<span class="sig-name descname"><span class="pre">_ask_gender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot._ask_gender"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot._ask_gender" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Просит выбрать пол манекена кнопкой.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>chat_id</strong> (<em>int</em>) – Номер чата.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot._avatar_path">
+<span class="sig-name descname"><span class="pre">_avatar_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot._avatar_path"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot._avatar_path" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Находит картинку манекена для данных пользователя.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>session</strong> (<a class="reference internal" href="#tryon_bot.session.Session" title="tryon_bot.session.Session"><em>Session</em></a>) – Данные пользователя.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Путь к картинке манекена.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Path</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.avatars.AvatarError" title="tryon_bot.avatars.AvatarError"><strong>AvatarError</strong></a> – Если картинки нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot._download_item">
+<span class="sig-name descname"><span class="pre">_download_item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot._download_item"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot._download_item" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Получает картинку вещи из фото или ссылки Wildberries.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>telebot.types.Message</em>) – Сообщение пользователя.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Картинка вещи.</p>
+</dd>
+<dt class="field-odd">Тип результата<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bytes</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="#tryon_bot.bot.DialogError" title="tryon_bot.bot.DialogError"><strong>DialogError</strong></a> – Если прислали не фото и не ссылку.</p></li>
+<li><p><a class="reference internal" href="#tryon_bot.wildberries.WildberriesError" title="tryon_bot.wildberries.WildberriesError"><strong>WildberriesError</strong></a> – Если картинку по ссылке не удалось скачать.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_start">
+<span class="sig-name descname"><span class="pre">on_start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_start"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_start" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обрабатывает команду /start.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>telebot.types.Message</em>) – Сообщение пользователя.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_help">
+<span class="sig-name descname"><span class="pre">on_help</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_help"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_help" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обрабатывает команду /help.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>telebot.types.Message</em>) – Сообщение пользователя.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_other">
+<span class="sig-name descname"><span class="pre">on_other</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_other"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_other" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Отвечает на сообщение, которое бот сейчас не ждёт.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>telebot.types.Message</em>) – Сообщение пользователя.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_item">
+<span class="sig-name descname"><span class="pre">on_item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_item"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_item" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Принимает вещь, проверяет её цензурой и спрашивает тип одежды.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>telebot.types.Message</em>) – Сообщение с фото или ссылкой.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.errors.TryOnBotError" title="tryon_bot.errors.TryOnBotError"><strong>TryOnBotError</strong></a> – Если вещь не прошла проверки.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_callback">
+<span class="sig-name descname"><span class="pre">on_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">call</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_callback"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_callback" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Передаёт нажатие на кнопку нужному обработчику.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>call</strong> (<em>telebot.types.CallbackQuery</em>) – Нажатие на кнопку.</p>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.bot.DialogError" title="tryon_bot.bot.DialogError"><strong>DialogError</strong></a> – Если кнопка неизвестна.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_category">
+<span class="sig-name descname"><span class="pre">on_category</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_category"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_category" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет тип одежды и спрашивает размер.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chat_id</strong> (<em>int</em>) – Номер чата.</p></li>
+<li><p><strong>value</strong> (<em>str</em>) – Ключ типа одежды.</p></li>
+<li><p><strong>user_id</strong> (<em>int</em>) – Номер пользователя.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_size">
+<span class="sig-name descname"><span class="pre">on_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_size"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_size" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет размер и спрашивает пол манекена.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chat_id</strong> (<em>int</em>) – Номер чата.</p></li>
+<li><p><strong>value</strong> (<em>str</em>) – Размер.</p></li>
+<li><p><strong>user_id</strong> (<em>int</em>) – Номер пользователя.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_gender">
+<span class="sig-name descname"><span class="pre">on_gender</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_gender"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_gender" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет пол и просит ввести рост.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chat_id</strong> (<em>int</em>) – Номер чата.</p></li>
+<li><p><strong>value</strong> (<em>str</em>) – Ключ пола.</p></li>
+<li><p><strong>user_id</strong> (<em>int</em>) – Номер пользователя.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.bot.DialogError" title="tryon_bot.bot.DialogError"><strong>DialogError</strong></a> – Если пол неизвестен.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_height">
+<span class="sig-name descname"><span class="pre">on_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_height"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_height" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет рост и просит ввести вес.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>telebot.types.Message</em>) – Сообщение с ростом.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_weight">
+<span class="sig-name descname"><span class="pre">on_weight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_weight"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_weight" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сохраняет вес, подбирает манекен и показывает карточку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> (<em>telebot.types.Message</em>) – Сообщение с весом.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot.on_action">
+<span class="sig-name descname"><span class="pre">on_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot.on_action"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot.on_action" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выполняет действие с карточки или результата.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chat_id</strong> (<em>int</em>) – Номер чата.</p></li>
+<li><p><strong>value</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;generate&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;body&quot;</span></code> или <code class="docutils literal notranslate"><span class="pre">&quot;restart&quot;</span></code>.</p></li>
+<li><p><strong>user_id</strong> (<em>int</em>) – Номер пользователя.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.bot.DialogError" title="tryon_bot.bot.DialogError"><strong>DialogError</strong></a> – Если действие неизвестно.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="tryon_bot.bot.TryOnBot._generate">
+<span class="sig-name descname"><span class="pre">_generate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chat_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/tryon_bot/bot.html#TryOnBot._generate"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#tryon_bot.bot.TryOnBot._generate" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает примерку и отправляет результат.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>chat_id</strong> (<em>int</em>) – Номер чата.</p></li>
+<li><p><strong>user_id</strong> (<em>int</em>) – Номер пользователя для лимита запросов.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Исключение<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#tryon_bot.errors.TryOnBotError" title="tryon_bot.errors.TryOnBotError"><strong>TryOnBotError</strong></a> – Если не прошла цензура или нейросеть не ответила.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Бот виртуальной примерки</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Модули</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Модули проекта</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-main">Запуск (Асадбек)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-tryon_bot.errors">Общие исключения (Асадбек)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-tryon_bot.avatars">Манекены (Асадбек)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-tryon_bot.tryon">Нейросеть (Асадбек)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-tryon_bot.censorship">Цензура (Николай)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-tryon_bot.clothes">Одежда (Николай)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-tryon_bot.wildberries">Wildberries (Николай)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-tryon_bot.session">Данные пользователей (Николай)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-tryon_bot.keyboards">Кнопки (Влад)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-tryon_bot.bot">Бот (Влад)</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="предыдущая глава">Бот виртуальной примерки одежды</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/modules.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
